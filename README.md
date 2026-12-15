@@ -10,11 +10,12 @@ f/                      one folder per connector (system), named after its Windm
   optimizely/           README.md
   fundraisingbox/       README.md
   evewa4/               README.md (VeWa 7 via the eVEWA4 API)
-processes/              one folder per process (domain), one YAML file per event
-  donations/
-  newsletter/
-  petitions/
-  donorcare/
+  processes/              one folder per process (domain), one YAML file per event
+    donations/
+    newsletter/
+    petitions/
+    donorcare/
+    shared/
 index.yaml              processes, systems and departments
 sonderfaelle.yaml       edge cases that apply to all events
 ```
