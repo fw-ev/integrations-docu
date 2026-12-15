@@ -25,7 +25,7 @@ sonderfaelle.yaml       edge cases that apply to all events
 | Topic | Documented in |
 |---|---|
 | Systems (connectors): purpose, owner, status, events sent and received | this repo, `f/<system>/README.md` |
-| Processes and their events (triggers, data, responses) | this repo, `processes/<domain>/<event-id>.yaml` |
+| Processes and their events (triggers, data, responses) | this repo, `f/processes/<domain>/<event-id>.yaml` |
 | Edge cases valid for every event | this repo, `sonderfaelle.yaml` |
 | Workspace-specific flows and scripts | the matching `*-integrations` repo |
 
