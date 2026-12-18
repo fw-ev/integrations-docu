@@ -1,0 +1,38 @@
+# Generiert aus dem Event-Katalog. Nicht von Hand ändern.
+id: mitgliedsnummer.zusenden
+name: Mitgliedsnummer zusenden
+beschreibung: Die Person fordert ihre Mitgliedsnummer über die Website an. Die Nummer geht an die hinterlegte E-Mail-Adresse. Mitgliedsnummer ist die Adressnummer.
+status: offen
+prozess: donorcare
+windmill_route: f/donorcare/selbstservice/mitgliedsnummer
+sender: windmill
+empfaenger:
+- vewa7
+abteilungen:
+- web
+payload: E-Mail-Adresse der Person
+antwort_events:
+- vewa7.mitgliedsnummer-rueckmeldung
+daten:
+- feld: email
+  bezeichnung: E-Mail-Adresse (Suchschlüssel)
+  typ: Text · 60
+  id_feld: true
+  quelle: GET /contacts, filter
+- feld: addressNumber
+  bezeichnung: Adressnummer (Mitgliedsnummer)
+  typ: Zahl · 10
+  id_feld: true
+  quelle: Ergebnis, Stammdaten MGL_1_40
+- feld: guid
+  bezeichnung: GUID
+  typ: Text
+  id_feld: true
+  quelle: Ergebnis, GET /contacts/{guid}
+sonderfaelle:
+- fall: E-Mail nicht gefunden
+  reaktion: Neutrale Antwort, damit nicht erkennbar ist, ob die Adresse existiert.
+- fall: E-Mail bei mehreren Adressnummern
+  reaktion: Keine Nummer senden, Ticket an Donor Care.
+- fall: Mail-Sperre gesetzt (Mail-Sperre Grund)
+  reaktion: Nicht versenden, Ticket.
