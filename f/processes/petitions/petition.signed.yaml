@@ -1,0 +1,35 @@
+# Generiert aus dem Event-Katalog. Nicht von Hand ändern.
+id: petition.unterschrieben
+name: Petition unterschrieben
+beschreibung: Eine Petitionsunterschrift wird von TYPO3 gemeldet. Ziel ist die Abbildung in VeWa7. Mit Zustimmung wird zusätzlich eine Newsletter-Anmeldung ausgelöst.
+status: offen
+prozess: petitionen
+windmill_route: f/petitions/typo3/unterschrieben
+sender: typo3
+empfaenger:
+- vewa7
+- optimizely
+abteilungen:
+- web
+payload: Personen-ID ist fe_user_id. Weitere Felder offen.
+daten:
+- feld: email
+  bezeichnung: E-Mail-Adresse
+  typ: Text · 60
+  id_feld: true
+  quelle: POST /contacts
+- feld: addressNumber
+  bezeichnung: Adressnummer
+  typ: Zahl · 10
+  id_feld: true
+  quelle: falls bereits bekannt
+- feld: petitionId
+  bezeichnung: Petitions-ID
+  typ: Text
+  id_feld: true
+  quelle: TYPO3, nicht im Spec
+sonderfaelle:
+- fall: E-Mail bereits vorhanden
+  reaktion: Unterschrift an den bestehenden Kontakt hängen, nicht neu anlegen.
+- fall: Doppelte Unterschrift derselben Petition
+  reaktion: Nur einmal zählen, Schlüssel aus Petitions-ID und E-Mail.
