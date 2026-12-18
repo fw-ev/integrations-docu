@@ -1,0 +1,14 @@
+# Generiert aus dem Event-Katalog. Nicht von Hand ändern.
+id: spende.grossspende-mitteilung
+name: Großspende-Mitteilung
+beschreibung: Geht eine große Spende ein, schickt Windmill eine E-Mail an Susan, damit sie nachschaut. Die E-Mail ist wie jede andere Rückmeldungsmail. Ab welcher Summe eine Spende als groß gilt, ist noch
+  offen.
+status: offen
+prozess: spenden
+windmill_route: f/donations/grossspende/mitteilung
+sender: frb
+empfaenger:
+- mail
+abteilungen:
+- fundraising
+payload: Spendenbetrag, Spender-ID
